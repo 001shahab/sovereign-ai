@@ -53,6 +53,11 @@ a { color: var(--blue-ink); text-decoration: none; }
 button { font: inherit; color: inherit; }
 code, pre, .mono { font-family: var(--mono); font-size: 0.86em; }
 h1, h2, h3 { margin: 0; letter-spacing: -0.02em; }
+.brand strong, .topbar strong, .page-head h1 {
+  font-family: "IM Fell English SC", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-weight: 400; letter-spacing: 0.01em;
+}
+.brand strong { font-size: 19px; }
 
 /* ---------------------------------------------------------------- layout */
 .shell { display: flex; min-height: 100%; }

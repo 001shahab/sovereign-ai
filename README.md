@@ -6,7 +6,8 @@
 
 <p align="center">
   <b>See, optimise and control every AI request in your organisation — on your own infrastructure.</b><br>
-  Self-hosted · open source · privacy-first · by <b>3S Holding OÜ</b>
+  Self-hosted · open source (MIT License) · privacy-first<br>
+  by <b>Prof. Shahab Anbarjafari</b> (<a href="mailto:shb@3sholding.com">shb@3sholding.com</a>) · 3S Holding OÜ
 </p>
 
 ---
@@ -281,4 +282,7 @@ API reference: **http://127.0.0.1:8000/docs** (OpenAPI, generated from the code)
 
 ## License
 
-MIT © 2026 Shahab Anbarjafari, 3S Holding OÜ
+Released under the **MIT License**. See [LICENSE](LICENSE).
+
+Copyright © 2026 **Prof. Shahab Anbarjafari** ([shb@3sholding.com](mailto:shb@3sholding.com)), 3S Holding OÜ.
+Author and sole contributor: Prof. Shahab Anbarjafari ([@001shahab](https://github.com/001shahab)).

@@ -121,7 +121,7 @@ export default function App() {
             <img src="/static/img/logo-3s.png" alt="3S Holding" />
             <div>
               <strong>Sovereign AI</strong>
-              <span>by 3S Holding OÜ</span>
+              <span>Prof. Shahab Anbarjafari · MIT</span>
             </div>
           </div>
           {NAV.map((group) => (
