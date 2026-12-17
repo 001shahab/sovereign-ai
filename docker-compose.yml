@@ -1,0 +1,67 @@
+# Sovereign AI — fully self-hosted stack
+#
+#   docker compose up -d                          # gateway + dashboard + PostgreSQL
+#   docker compose --profile ollama up -d         # … plus a private Ollama server
+#   docker compose --profile vllm up -d           # … plus a vLLM server (NVIDIA GPU)
+#
+# Dashboard: http://localhost:8000
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sovereign
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sovereign}
+      POSTGRES_DB: sovereign
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sovereign"]
+      interval: 5s
+      retries: 20
+
+  sovereign:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://sovereign:${POSTGRES_PASSWORD:-sovereign}@postgres:5432/sovereign
+      OLLAMA_API_BASE: ${OLLAMA_API_BASE:-http://ollama:11434}
+      VLLM_API_BASE: ${VLLM_API_BASE:-}
+    ports:
+      - "127.0.0.1:8000:8000"   # bound to localhost; put a TLS reverse proxy in front for remote access
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+
+  vllm:
+    image: vllm/vllm-openai:latest
+    profiles: ["vllm"]
+    restart: unless-stopped
+    command: ["--model", "${VLLM_MODEL:-Qwen/Qwen2.5-7B-Instruct}", "--port", "8001"]
+    environment:
+      HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  pgdata:
+  ollama:
+  hf-cache:

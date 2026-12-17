@@ -1,0 +1,15 @@
+myenv/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Runtime data (database, logs) — never commit
+data/
+.env
+
+# Frontend build artefacts
+frontend/node_modules/
+frontend/dist/
+
+.DS_Store
